@@ -26,6 +26,11 @@ PATTERNS = [
     r'\d+ U\. S\. ___',
 ]
 
+def clean_text(text):
+    for pattern in PATTERNS:
+        text = re.sub(pattern, '', text)
+    return text
+
 def main():
     filename = sys.argv[1] #gets the filename from the command line argument
     with pdfplumber.open(filename) as read_file:
@@ -38,9 +43,6 @@ def main():
         with open(filename + "_output.txt", "w") as write_file: 
             write_file.write(clean_text(text)) #writes the cleaned text to a new file with _output appended to the original filename
             
-def clean_text(text):
-    for pattern in PATTERNS:
-        text = re.sub(pattern, '', text)
-    return text
+
 
 main()
