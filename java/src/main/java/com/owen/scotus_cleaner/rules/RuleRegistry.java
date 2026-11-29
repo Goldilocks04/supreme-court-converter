@@ -5,7 +5,7 @@ import java.util.List;
 // ORDER MATTERS: later rules clean up what earlier ones leave behind,
 // and the cleanup rules at the bottom must stay last, in this order.
 public class RuleRegistry {
-    private static final List<Rules> rules = List.of(
+    private static final List<Rules> RULES = List.of(
             // ----- Case reporters (\s+ tolerates line-wrapped citations) -----
             // U.S. Reports: with/without internal space, optional pinpoint or blank "___"
             new RegexRule("U.S. Reports", RuleCategories.CASE_REPORTERS, "\\d+\\s+U\\.\\s?S\\.\\s?(?:_+|\\d+)(?:,\\s*(?:at\\s*)?(?:_+|\\d+(?:[–-]\\d+)?))?"),
@@ -98,6 +98,6 @@ public class RuleRegistry {
     );
 
     public static List<Rules> getRules() {
-        return rules;
+        return RULES;
     }
 }
