@@ -7,24 +7,14 @@ import java.io.File;
 
 public class PDFExtractor {
 
-    private PDDocument document;
-
-    public PDFExtractor(File file) {
-        try{
-            document = Loader.loadPDF(file);
+    public static String getText(File file) throws Exception {
+        try(PDDocument doc = Loader.loadPDF(file)) {
+            PDFTextStripper pdfStripper = new PDFTextStripper();
+            pdfStripper.setSortByPosition(true);
+            String text = pdfStripper.getText(doc);
+            return text;
         }catch (Exception e){
-            e.printStackTrace();
+            throw new Exception("Error extracting text from PDF: " + e.getMessage(), e);
         }
-    }
-
-    public PDDocument getDocument() {
-        return document;
-    }
-
-    public String getText() throws Exception {
-        PDFTextStripper pdfStripper = new PDFTextStripper();
-        pdfStripper.setSortByPosition(true);
-        String text = pdfStripper.getText(document);
-        return text;
     }
 }
