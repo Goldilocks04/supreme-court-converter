@@ -1,4 +1,4 @@
-package rules;
+package com.owen.scotus_cleaner.rules;
 import java.util.regex.Pattern;
 
 public class RegexRule implements Rules {

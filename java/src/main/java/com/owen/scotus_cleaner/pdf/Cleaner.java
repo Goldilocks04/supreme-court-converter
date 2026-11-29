@@ -1,4 +1,4 @@
-package pdf;
+package com.owen.scotus_cleaner.pdf;
 
 public class Cleaner{
 

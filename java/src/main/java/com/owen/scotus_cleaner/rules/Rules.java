@@ -1,4 +1,4 @@
-package rules;
+package com.owen.scotus_cleaner.rules;
 
 public interface Rules {
     String name();
