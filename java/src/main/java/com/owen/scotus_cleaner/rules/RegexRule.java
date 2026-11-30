@@ -10,7 +10,7 @@ public class RegexRule implements Rules {
     public RegexRule(String name, RuleCategories category, String regexString){
         this.name = name;
         this.category = category;
-        this.pattern = Pattern.compile(regexString, Pattern.MULTILINE); //compile with multiline to not miss any matches that span multiple lines
+        this.pattern = Pattern.compile(regexString, Pattern.MULTILINE); //MULTILINE makes ^ and $ match at every line break, not just the start/end of the whole text
     }
 
     @Override
